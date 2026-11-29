@@ -22,7 +22,7 @@ A project-based portfolio documenting hands-on practice in SQL, Excel, Power BI,
 
 ## How to use this repository
 
-Start with [Project 2 — Retail Sales & Customer Analytics](projects/02-retail-sales-analytics/README.md) for the Excel dashboard. Follow the Project 1 SQL scripts in order, read the documentation, and record measured results rather than assuming or inventing values.
+Start with [Project 2 - Retail Sales & Customer Analytics](projects/02-retail-sales-analytics/README.md) for the Excel dashboard. Follow the Project 1 SQL scripts in order, read the documentation, and record measured results rather than assuming or inventing values.
 
 ## Working principles
 
