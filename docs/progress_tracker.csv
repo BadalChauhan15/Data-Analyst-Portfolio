@@ -1,12 +1,12 @@
 index,phase,task,status,actual_result_recorded,next_action
 0,Project 1 / Setup,Create database and tables,Completed,Yes,
 1,Project 1 / Setup,Import five synthetic datasets,Completed,Yes,Raw CSVs preserved
-2,Project 1 / Setup,Verify row counts,Completed,Yes,12,131 rows across five tables
+2,Project 1 / Setup,Verify row counts,Completed,Yes,"12,131 rows across five tables"
 3,Project 1 / Step 1,Initial data profiling,Completed,Yes,Historical results retained
 4,Project 1 / Step 2,Investigate missing attributes and statuses,Completed with business validation pending,Yes,See results/step2_results.md
 5,Project 1 / Step 2,Investigate duplicates and client mismatches,Completed with reconciliation pending,Yes,22 current mismatch rows versus 20 historical
 6,Project 1 / Step 2,Validate plan dates and coverage,Completed analytically,Yes,26 blank end dates treated as open-ended per source dictionary
-7,Project 1 / Analysis,Calculate snapshot eligibility and enrollment,Completed,Yes,4,203 eligible; 2,182 active; 51.9 percent
+7,Project 1 / Analysis,Calculate snapshot eligibility and enrollment,Completed,Yes,"4,203 eligible; 2,182 active; 51.9 percent"
 8,Project 1 / Analysis,Analyze participation breakdowns,Completed,Yes,Benefit/client/location and monthly CSVs supplied
 9,Project 1 / Dashboard,Build interactive preview,Completed,Yes,Power BI-ready model and measures supplied
 10,Project 1 / Dashboard,Build and visually validate native PBIX,Not completed,No,Requires Power BI Desktop
