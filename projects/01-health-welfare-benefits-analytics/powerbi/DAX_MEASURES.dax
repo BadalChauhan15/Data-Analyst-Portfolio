@@ -1,0 +1,8 @@
+Eligible Pairs := DISTINCTCOUNT ( SnapshotPairs[EmployeePlanKey] )
+
+Valid Active Pairs := CALCULATE ( DISTINCTCOUNT ( SnapshotPairs[EmployeePlanKey] ), SnapshotPairs[HasValidActiveEnrollment] = TRUE() )
+
+Enrollment Rate := DIVIDE ( [Valid Active Pairs], [Eligible Pairs] )
+
+Snapshot Date := DATE ( 2025, 12, 31 )
+

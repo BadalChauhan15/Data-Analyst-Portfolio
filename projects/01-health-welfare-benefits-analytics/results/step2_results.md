@@ -314,3 +314,7 @@ This step investigates the data-quality findings raised during Step 1:
 The Step 2 deliverables include the SQL investigation scripts, record-level query results, and this results document. Together, they provide a traceable record of the checks performed, verified findings, assumptions, and outstanding business validations.
 
 The investigation establishes a foundation for the next stage of data-quality validation and cleaning. Any proposed correction must be supported by reliable source information, approved business rules, and documented decisions while preserving the original raw data.
+
+## Raw CSV Recheck — 2025-11-29
+
+A fresh analysis of the original `data/raw/` CSV files supersedes the earlier import-session note about status whitespace: the raw file contains 6 `ACTIVE ` values with trailing spaces, 4 lowercase `active`, and 2,621 exact `Active` values. The normalized analytical rule uses `LOWER(TRIM(status))='active'`; no raw values were modified. The source files contain 26 blank plan end dates; these remain blank rather than using the import-time 2025-12-31 substitution. See `eligibility_enrollment_analysis.md` for the snapshot KPI and its exact-case sensitivity. The raw mismatch count is 22 rows; the Step 1 historical note reports 20, and the discrepancy remains unresolved without a preserved earlier snapshot.

@@ -3,7 +3,7 @@
 -- Database: MySQL
 -- Read-only SELECT queries. Run one query at a time and record actual results.
 
-USE health_welfare_benefits;
+USE benefits_analytics;
 
 -- Task 1A: Employees with missing/blank department
 SELECT employee_id, department, location
@@ -85,10 +85,6 @@ WHERE TRIM(e.enrollment_status) IN ('Unknown', 'In progress')
       emp.employee_id IS NULL
       OR p.plan_id IS NULL
   );
-
-    e.plan_id,
-    e.coverage_start_date,
-    e.enrollment_id;
 
 -- Task 3A: Find repeated enrollment business-key combinations
 SELECT
