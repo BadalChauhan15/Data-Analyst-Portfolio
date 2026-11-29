@@ -7,7 +7,7 @@ A project-based portfolio documenting hands-on practice in SQL, Excel, Power BI,
 | Project | Status | Tools | Focus |
 |---|---|---|---|
 | [01 — Health & Welfare Benefits Analytics](projects/01-health-welfare-benefits-analytics/README.md) | Step 1 documented & Step 2 is in progress | MySQL; Excel and Power BI planned | Eligibility, enrollment, data quality |
-| [02 — Retail Sales & Customer Analytics](projects/02-retail-sales-analytics/README.md) | Planned | SQL, Excel, Power BI | Revenue, products, customers |
+| [02 — Retail Sales & Customer Analytics](projects/02-retail-sales-analytics/README.md) | Complete | Excel | Interactive sales and profitability dashboard |
 | [03 — Operations & Data Quality Analytics](projects/03-operations-data-quality-analytics/README.md) | Planned | SQL, Excel, Power BI | Turnaround time, SLA, exceptions |
 
 ## Current progress
@@ -18,10 +18,11 @@ A project-based portfolio documenting hands-on practice in SQL, Excel, Power BI,
 - [ ] Complete Step 2 data-quality investigation.
 - [ ] Complete eligibility and enrollment analysis.
 - [ ] Build and validate a Power BI dashboard.
+- [x] Completed Project 2: 5,000-row retail dashboard, workbook, screenshot, and evidence-based insights.
 
 ## How to use this repository
 
-Start with `projects/01-health-welfare-benefits-analytics/README.md`. Follow the SQL scripts in order, read the documentation, and record measured results rather than assuming or inventing values.
+Start with [Project 2 — Retail Sales & Customer Analytics](projects/02-retail-sales-analytics/README.md) for the Excel dashboard. Follow the Project 1 SQL scripts in order, read the documentation, and record measured results rather than assuming or inventing values.
 
 ## Working principles
 
