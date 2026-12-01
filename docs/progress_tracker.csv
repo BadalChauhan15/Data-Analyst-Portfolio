@@ -1,16 +1,16 @@
-index,phase,task,status,actual_result_recorded,next_action
-0,Project 1 / Setup,Create database and tables,Completed,Yes,
-1,Project 1 / Setup,Import five synthetic datasets,Completed,Yes,Raw CSVs preserved
-2,Project 1 / Setup,Verify row counts,Completed,Yes,"12,131 rows across five tables"
-3,Project 1 / Step 1,Initial data profiling,Completed,Yes,Historical results retained
-4,Project 1 / Step 2,Investigate missing attributes and statuses,Completed with business validation pending,Yes,See results/step2_results.md
-5,Project 1 / Step 2,Investigate duplicates and client mismatches,Completed with reconciliation pending,Yes,22 current mismatch rows versus 20 historical
-6,Project 1 / Step 2,Validate plan dates and coverage,Completed analytically,Yes,26 blank end dates treated as open-ended per source dictionary
-7,Project 1 / Analysis,Calculate snapshot eligibility and enrollment,Completed,Yes,"4,203 eligible; 2,182 active; 51.9 percent"
-8,Project 1 / Analysis,Analyze participation breakdowns,Completed,Yes,Benefit/client/location and monthly CSVs supplied
-9,Project 1 / Dashboard,Build interactive preview,Completed,Yes,Power BI-ready model and measures supplied
-10,Project 1 / Dashboard,Build native Power BI report,In progress,Yes,"PBIX draft saved with 5 source tables and employee roster page; finish KPI/breakdown visuals in Power BI Desktop"
-11,Project 1 / Governance,Confirm business rules,Pending,No,Confirm status/open-ended dates and reconcile historical mismatch count
-12,Project 2,Excel retail dashboard,Completed,Yes,See Project 2 folder
-13,Project 3,Operations data quality dashboard,Planned,No,
+index,project,phase,task,status,evidence,next_action
+0,Project 1,Setup,Create database and tables,Completed,"SQL schema supplied",
+1,Project 1,Setup,Import five synthetic datasets,Completed,"Five source tables loaded in PBIX draft",
+2,Project 1,Setup,Verify row counts,Completed,"12,131 rows across five tables",
+3,Project 1,Step 1,Initial data profiling,Completed,"Historical profiling retained",
+4,Project 1,Step 2,Investigate missing attributes and statuses,Completed with business validation pending,"Rules and caveats documented","Confirm status and blank-end semantics"
+5,Project 1,Step 2,Investigate duplicates and client mismatches,Completed with reconciliation pending,"22 current mismatch rows; earlier note has 20","Reconcile if historical snapshot is found"
+6,Project 1,Step 2,Validate plan dates and coverage,Completed analytically,"26 blank plan end dates retained; 11 date exception rows",
+7,Project 1,Analysis,Calculate snapshot eligibility and enrollment,Completed,"4,203 eligible; 2,182 valid active; 51.9 percent",
+8,Project 1,Analysis,Analyze participation breakdowns,Completed,"Benefit, client, location, and monthly aggregate CSVs",
+9,Project 1,Dashboard,Build interactive HTML preview,Completed,"Aggregate-only interactive HTML dashboard",
+10,Project 1,Dashboard,Build native Power BI report,In progress,"PBIX draft has five source tables, four relationships, and an employee roster page","Add KPI cards, breakdown visuals, slicers; verify against SQL"
+11,Project 1,Governance,Confirm business rules,Pending,"Case-normalized Active and NULL plan-end assumptions documented","Obtain business-owner confirmation"
+12,Project 2,Dashboard,Excel retail dashboard,Completed,"See Project 2 README",
+13,Project 3,Planning,Operations data quality dashboard,Planned,"See Project 3 README",
 
