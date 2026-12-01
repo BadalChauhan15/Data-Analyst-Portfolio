@@ -9,7 +9,7 @@ index,phase,task,status,actual_result_recorded,next_action
 7,Project 1 / Analysis,Calculate snapshot eligibility and enrollment,Completed,Yes,"4,203 eligible; 2,182 active; 51.9 percent"
 8,Project 1 / Analysis,Analyze participation breakdowns,Completed,Yes,Benefit/client/location and monthly CSVs supplied
 9,Project 1 / Dashboard,Build interactive preview,Completed,Yes,Power BI-ready model and measures supplied
-10,Project 1 / Dashboard,Build and visually validate native PBIX,Not completed,No,Requires Power BI Desktop
+10,Project 1 / Dashboard,Build native Power BI report,In progress,Yes,"PBIX draft saved with 5 source tables and employee roster page; finish KPI/breakdown visuals in Power BI Desktop"
 11,Project 1 / Governance,Confirm business rules,Pending,No,Confirm status/open-ended dates and reconcile historical mismatch count
 12,Project 2,Excel retail dashboard,Completed,Yes,See Project 2 folder
 13,Project 3,Operations data quality dashboard,Planned,No,

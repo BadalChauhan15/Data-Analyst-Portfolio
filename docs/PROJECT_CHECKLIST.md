@@ -8,7 +8,8 @@
 - [x] Validated eligibility/enrollment KPI and sensitivity documented.
 - [x] Interactive HTML dashboard preview included.
 - [x] Power BI model, measures, layout, and build/QA documentation included.
-- [ ] Native PBIX built and visually checked in Power BI Desktop.
+- [x] Native PBIX draft saved with five source tables and an initial report page.
+- [ ] Final benefits KPI/breakdown report page completed and visually checked in Power BI Desktop.
 - [ ] Business owner confirms active-status and blank plan-end semantics.
 - [ ] Historical mismatch count reconciled if original snapshot is found.
 
