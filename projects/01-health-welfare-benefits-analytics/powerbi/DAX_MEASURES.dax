@@ -1,6 +1,71 @@
+// Calculated table: distinct eligible employee-plan pairs at the 2025-12-31 snapshot.
+// Assumes the source column names documented in the SQL scripts and one row per
+// plan_id in plans and one row per employee_id in employees.
+SnapshotPairs =
+VAR SnapshotDate = DATE ( 2025, 12, 31 )
+VAR EligiblePairs =
+    DISTINCT (
+        SELECTCOLUMNS (
+            FILTER (
+                eligibility,
+                eligibility[eligibility_status] = "Eligible"
+                    && eligibility[eligibility_start_date] <= SnapshotDate
+                    && eligibility[eligibility_end_date] >= SnapshotDate
+                    && LOOKUPVALUE ( plans[effective_date], plans[plan_id], eligibility[plan_id] ) <= SnapshotDate
+                    && (
+                        ISBLANK ( LOOKUPVALUE ( plans[end_date], plans[plan_id], eligibility[plan_id] ) )
+                            || LOOKUPVALUE ( plans[end_date], plans[plan_id], eligibility[plan_id] ) >= SnapshotDate
+                    )
+            ),
+            "employee_id", eligibility[employee_id],
+            "plan_id", eligibility[plan_id]
+        )
+    )
+RETURN
+    ADDCOLUMNS (
+        EligiblePairs,
+        "EmployeePlanKey", [employee_id] & "|" & [plan_id],
+        "HasValidActiveEnrollment",
+            VAR ThisEmployee = [employee_id]
+            VAR ThisPlan = [plan_id]
+            VAR PlanStart = LOOKUPVALUE ( plans[effective_date], plans[plan_id], ThisPlan )
+            VAR PlanEnd = LOOKUPVALUE ( plans[end_date], plans[plan_id], ThisPlan )
+            VAR EmployeeClient = LOOKUPVALUE ( employees[client_id], employees[employee_id], ThisEmployee )
+            VAR PlanClient = LOOKUPVALUE ( plans[client_id], plans[plan_id], ThisPlan )
+            RETURN
+                COUNTROWS (
+                    FILTER (
+                        enrollments,
+                        enrollments[employee_id] = ThisEmployee
+                            && enrollments[plan_id] = ThisPlan
+                            && LOWER ( TRIM ( enrollments[enrollment_status] ) ) = "active"
+                            && enrollments[coverage_start_date] <= SnapshotDate
+                            && (
+                                ISBLANK ( enrollments[coverage_end_date] )
+                                    || enrollments[coverage_end_date] >= SnapshotDate
+                            )
+                            && enrollments[coverage_start_date] >= PlanStart
+                            && (
+                                ISBLANK ( PlanEnd )
+                                    || (
+                                        enrollments[coverage_start_date] <= PlanEnd
+                                            && NOT ISBLANK ( enrollments[coverage_end_date] )
+                                            && enrollments[coverage_end_date] <= PlanEnd
+                                    )
+                            )
+                            && EmployeeClient = PlanClient
+                    )
+                ) > 0
+    )
+
+// Add as measures after creating SnapshotPairs.
 Eligible Pairs := DISTINCTCOUNT ( SnapshotPairs[EmployeePlanKey] )
 
-Valid Active Pairs := CALCULATE ( DISTINCTCOUNT ( SnapshotPairs[EmployeePlanKey] ), SnapshotPairs[HasValidActiveEnrollment] = TRUE() )
+Valid Active Pairs :=
+    CALCULATE (
+        DISTINCTCOUNT ( SnapshotPairs[EmployeePlanKey] ),
+        SnapshotPairs[HasValidActiveEnrollment] = TRUE ()
+    )
 
 Enrollment Rate := DIVIDE ( [Valid Active Pairs], [Eligible Pairs] )
 
