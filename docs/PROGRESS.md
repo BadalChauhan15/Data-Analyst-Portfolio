@@ -2,14 +2,28 @@
 
 ## Project 1 — Health & Welfare Benefits Analytics
 
-Analysis and dashboard preview completed. Raw source data was rechecked at employee-plan grain for 2025-12-31. See the project README and eligibility/enrollment analysis.
+### Completed
 
-- Step 1 profiling and Step 2 quality investigation documented.
-- Plan dates and coverage reviewed; 26 blank plan end dates retained as blank per the source dictionary.
-- KPI calculated: 4,203 eligible pairs; 2,182 valid active pairs; 51.9% participation.
-- Interactive HTML dashboard and Power BI model/DAX specifications added.
-- MySQL scripts are supplied but were not run in the authoring environment.
-- A native PBIX draft is saved under the Project 1 Power BI folder. It contains the five imported source tables and an initial employee roster page; the final benefits KPI and breakdown dashboard page still needs to be completed and visually reviewed in Power BI Desktop.
-- Business confirmation of active-status and blank plan-end semantics remains pending.
-- Historical mismatch row count 20 versus 22 in current raw files remains unresolved.
+- Dataset profiling and quality investigation documented; SQL reproduction scripts are included.
+- Snapshot logic and aggregate results recomputed at distinct employee-plan grain for 2025-12-31.
+- KPI: 4,203 eligible pairs; 2,182 valid active pairs; 51.9% participation. Exact-case sensitivity: 2,174 pairs (51.7%).
+- Benefit, client, location, and monthly-start aggregates are included.
+- Interactive aggregate-only HTML dashboard preview is complete.
+- Power BI Desktop draft is included with five imported source tables and four relationships. Its current report page is an employee roster, not the finished KPI dashboard.
+- Power BI build guide, report layout, QA checklist, and DAX calculated-table/measure specification now describe the actual draft and remaining work.
+
+### Open items
+
+- Finish KPI cards, breakdown visuals, and slicers in the native PBIX; validate its KPI against SQL and visually review the page.
+- Obtain business confirmation for case-normalized `Active` status and NULL plan-end treatment.
+- Reconcile 22 current mismatch rows against the earlier Step 1 count of 20 if the historical snapshot becomes available.
+- MySQL scripts have not been executed in the authoring environment.
+
+## Project 2 — Retail Sales & Customer Analytics
+
+See the project folder README; the Excel dashboard project is recorded as completed.
+
+## Project 3 — Operations Data Quality Analytics
+
+Planned; see the project folder README.
 
